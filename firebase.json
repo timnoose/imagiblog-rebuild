@@ -1,0 +1,30 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "/api/openai-proxy",
+        "run": {
+          "serviceId": "imagiblog",
+          "region": "us-west1"
+        }
+      },
+      {
+        "source": "/api/health",
+        "run": {
+          "serviceId": "imagiblog",
+          "region": "us-west1"
+        }
+      },
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  }
+}
